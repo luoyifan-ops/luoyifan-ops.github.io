@@ -3,162 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Case Study — Reddit Mental Health: Database, Visualization &amp; Tool | Yifan Luo</title>
+<meta name="description" content="An end-to-end analytics case study spanning Reddit data preparation, relational modeling, SQL, Python exploration, text analysis, and D3 storytelling.">
+<title>Reddit Mental Health Analytics — End-to-End Case Study | Yifan Luo</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="case-reddit.css">
 </head>
-<body>
+<body class="reddit-case">
+<nav class="site-nav"><div class="wrap"><a class="nav-name" href="index.html">Yifan Luo</a><a class="nav-back" href="index.html#projects">← All projects</a></div></nav>
 
-<nav class="site-nav">
-  <div class="wrap">
-    <a class="nav-name" href="index.html">Yifan Luo</a>
-    <a class="nav-back" href="index.html#projects">← All projects</a>
-  </div>
+<nav class="case-rail" aria-label="Case study sections">
+  <span class="case-rail-line"><i></i></span>
+  <a href="#intro" class="active"><span></span><b>Intro</b></a>
+  <a href="#workflow"><span></span><b>Workflow</b></a>
+  <a href="#prepare"><span></span><b>Prepare</b></a>
+  <a href="#structure"><span></span><b>Structure</b></a>
+  <a href="#query"><span></span><b>Query</b></a>
+  <a href="#explore"><span></span><b>Explore</b></a>
+  <a href="#analyze"><span></span><b>Analyze</b></a>
+  <a href="#communicate"><span></span><b>Communicate</b></a>
+  <a href="#methods"><span></span><b>Methods</b></a>
 </nav>
 
-<header class="case-hero">
-  <div class="wrap">
-    <div class="case-kicker">Data Engineering / Visualization</div>
-    <h1>Mapping Mental Health Conversations on Reddit</h1>
-    <div class="sub">A normalized database, an interactive visualization, and a command-line exploration tool — three connected projects built around the same public dataset</div>
-    <div class="case-meta">
-      <span><strong>Type</strong> Independent coursework, three connected projects</span>
-      <span><strong>Courses</strong> SI 507 (Python) · SI 649 (Information Visualization) · SQL / Database Design</span>
-      <span><strong>Institution</strong> University of Michigan School of Information</span>
-      <span><strong>Timeline</strong> Fall 2025</span>
+<main>
+  <header id="intro" class="reddit-hero case-observed">
+    <div class="hero-data-ghost" aria-hidden="true">RAW · STRUCTURE · QUERY · ANALYZE · COMMUNICATE</div>
+    <div class="wrap">
+      <div class="reddit-hero-copy case-reveal">
+        <p class="case-kicker">Reddit Mental Health Analytics</p>
+        <h1>From raw Reddit posts to an interactive analytics story.</h1>
+        <p class="reddit-lede">I used the same Reddit mental-health dataset across multiple stages of the analytics workflow: cleaning and validation, relational data modeling, SQL querying, Python exploration, text analysis, and interactive visualization.</p>
+        <div class="reddit-metrics" aria-label="Project summary">
+          <span><strong>578,454</strong> posts</span><span><strong>5</strong> communities</span><span><strong>SQL · Python · R · D3</strong></span><span><strong>2021</strong> analytical slice</span>
+        </div>
+        <div class="hero-actions"><a class="btn primary" href="https://luoyifan-ops.github.io/si649-final-viz/">Explore Interactive Visualization <span>↗</span></a><a class="text-link" href="#workflow">View workflow <span>↓</span></a></div>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
 
-<div class="wrap">
+  <section id="workflow" class="reddit-section workflow-section case-observed">
+    <div class="wrap wide-wrap">
+      <div class="reddit-section-head case-reveal"><p class="case-kicker">End-to-end workflow</p><h2>One dataset, six analytical layers.</h2><p>Each tool entered when the work required a different kind of structure, reuse, or communication.</p></div>
+      <ol class="workflow case-reveal" aria-label="Project workflow">
+        <li><b>01</b><strong>Prepare</strong><span>Clean and standardize raw files</span></li>
+        <li><b>02</b><strong>Structure</strong><span>Design relational data</span></li>
+        <li><b>03</b><strong>Query</strong><span>Ask repeatable SQL questions</span></li>
+        <li><b>04</b><strong>Explore</strong><span>Package reusable Python tasks</span></li>
+        <li><b>05</b><strong>Analyze</strong><span>Generate sentiment and TF-IDF</span></li>
+        <li><b>06</b><strong>Communicate</strong><span>Build an interactive D3 story</span></li>
+      </ol>
+    </div>
+  </section>
 
-  <div class="abstract-block">
-    <div class="abstract-label">Background</div>
-    <p class="measure">
-      Reddit is one of the largest public sources of naturalistic mental-health
-      discourse — people describing symptoms, coping strategies, and
-      support-seeking in their own words, inside dedicated communities like
-      r/Anxiety, r/depression, and r/SuicideWatch. All three projects below
-      are built on the same underlying dataset — the Kaggle
-      <em>Reddit Mental Health Dataset</em> — approached three different
-      ways: normalized into a queryable database, visualized as a year-long
-      narrative, and wrapped in a tool for open-ended exploration. Working
-      that way end-to-end raises three separate technical problems: how to
-      store and query the data efficiently, how to make its patterns visible
-      at a glance, and how to let someone explore it on their own terms
-      instead of only through a pre-built dashboard.
-    </p>
+  <section id="prepare" class="reddit-section case-observed">
+    <div class="wrap reddit-split">
+      <div class="reddit-copy case-reveal"><p class="case-kicker">01 / Prepare</p><h2>Turn raw monthly files into an analysis-ready dataset.</h2><p>R combined monthly CSVs, standardized community and date fields, handled missing text, removed duplicate or invalid records, and constructed analysis-ready text for five target communities.</p><p>Coverage checks kept missingness visible. Depression × May remained unavailable in the source and was preserved as missing rather than converted to zero.</p></div>
+      <div class="transform-flow case-reveal" aria-label="Data preparation flow">
+        <div><b>Raw monthly CSVs</b><span>Separate files and naming patterns</span></div><i>↓</i>
+        <div><b>Standardize</b><span>Community names, dates, timestamps</span></div><i>↓</i>
+        <div><b>Clean and validate</b><span>Text, duplicates, date range, coverage</span></div><i>↓</i>
+        <div class="flow-result"><b>Analysis-ready data</b><span>578,454 posts across five communities</span></div>
+      </div>
+    </div>
+  </section>
 
-    <svg viewBox="0 0 640 150" style="width:100%; max-width:620px; margin-top:22px;" role="img" aria-label="Three-step pipeline: SQL database feeding into Tableau visualization and a Python command-line tool.">
-      <rect x="10" y="35" width="170" height="70" rx="4" fill="var(--paper-raised)" stroke="var(--line)"></rect>
-      <text x="95" y="65" font-size="13" font-weight="600" text-anchor="middle" fill="var(--ink)">Relational Database</text>
-      <text x="95" y="83" font-size="11" text-anchor="middle" fill="var(--ink-soft)">MySQL · normalized schema</text>
+  <section id="structure" class="reddit-section reddit-alt case-observed">
+    <div class="wrap wide-wrap">
+      <div class="reddit-section-head case-reveal"><p class="case-kicker">02 / Structure</p><h2>Design the data model before asking questions.</h2><p>A relational MySQL model reduced repeated values and connected posts with communities, labels, categories, and constructed user identifiers.</p></div>
+      <div class="erd case-reveal" role="img" aria-label="Simplified relational model with Posts connected to Subreddits, Labels, Categories, and Users">
+        <article class="entity posts"><h3>Posts</h3><span>post_id · PK</span><span>title</span><span>selftext</span><span>score</span><span>created_time</span><span>subreddit_id · FK</span></article>
+        <article class="entity subreddits"><h3>Subreddits</h3><span>subreddit_id · PK</span><span>subreddit_name</span></article>
+        <article class="entity labels"><h3>Labels</h3><span>label_id · PK</span><span>label_name</span></article>
+        <article class="entity categories"><h3>Categories</h3><span>category_id · PK</span><span>category_name</span></article>
+        <article class="entity users"><h3>Users</h3><span>user_id · PK</span><span>constructed identifier</span></article>
+        <svg class="erd-lines" viewBox="0 0 1000 520" aria-hidden="true"><path d="M500 260H190V120"/><path d="M500 260H810V120"/><path d="M500 260H190V400"/><path d="M500 260H810V400"/></svg>
+      </div>
+      <p class="scope-note case-reveal"><strong>Scope note:</strong> the database prototype used a smaller labeled subset and constructed identifiers because the source did not provide stable user IDs. Its outputs are not presented as estimates for the 578K-post visualization dataset.</p>
+    </div>
+  </section>
 
-      <rect x="235" y="35" width="170" height="70" rx="4" fill="var(--paper-raised)" stroke="var(--line)"></rect>
-      <text x="320" y="65" font-size="13" font-weight="600" text-anchor="middle" fill="var(--ink)">Visualization</text>
-      <text x="320" y="83" font-size="11" text-anchor="middle" fill="var(--ink-soft)">Tableau · SI 649</text>
+  <section id="query" class="reddit-section case-observed">
+    <div class="wrap">
+      <div class="reddit-section-head case-reveal"><p class="case-kicker">03 / Query</p><h2>Use SQL to turn structure into questions.</h2><p>The database layer made questions about labels, communities, and Reddit score repeatable. The examples below show verified query logic; they do not generalize the smaller SQL subset to the full visualization dataset.</p></div>
+      <div class="query-grid case-reveal">
+        <article class="query-card"><p>Question</p><h3>Which labels appear most often?</h3><div class="query-insight">Count posts by label within the labeled SQL prototype subset.</div><button class="disclosure" aria-expanded="false">View SQL <span>+</span></button><pre hidden><code>SELECT l.label_name, COUNT(*) AS post_count
+FROM posts p
+JOIN labels l ON p.label_id = l.label_id
+GROUP BY l.label_name
+ORDER BY post_count DESC;</code></pre></article>
+        <article class="query-card"><p>Question</p><h3>Which communities receive higher average scores?</h3><div class="query-insight">Compare the original Reddit engagement metric across communities in the subset.</div><button class="disclosure" aria-expanded="false">View SQL <span>+</span></button><pre hidden><code>SELECT s.subreddit_name,
+       AVG(p.score) AS avg_reddit_score
+FROM posts p
+JOIN subreddits s ON p.subreddit_id = s.subreddit_id
+GROUP BY s.subreddit_name
+ORDER BY avg_reddit_score DESC;</code></pre></article>
+        <article class="query-card"><p>Question</p><h3>Which themes receive more engagement?</h3><div class="query-insight">Separate what appeared frequently from what received higher Reddit scores.</div><button class="disclosure" aria-expanded="false">View SQL <span>+</span></button><pre hidden><code>SELECT l.label_name,
+       COUNT(*) AS posts,
+       AVG(p.score) AS avg_reddit_score
+FROM posts p
+JOIN labels l ON p.label_id = l.label_id
+GROUP BY l.label_name
+ORDER BY avg_reddit_score DESC;</code></pre></article>
+      </div>
+      <p class="scope-note case-reveal">SQL prototype subset · three communities · query logic verified from the exported MySQL schema</p>
+    </div>
+  </section>
 
-      <rect x="460" y="35" width="170" height="70" rx="4" fill="var(--paper-raised)" stroke="var(--line)"></rect>
-      <text x="545" y="65" font-size="13" font-weight="600" text-anchor="middle" fill="var(--ink)">CLI Explorer</text>
-      <text x="545" y="83" font-size="11" text-anchor="middle" fill="var(--ink-soft)">Python · SI 507</text>
+  <section id="explore" class="reddit-section reddit-alt case-observed">
+    <div class="wrap reddit-split">
+      <div class="reddit-copy case-reveal"><p class="case-kicker">04 / Explore</p><h2>Turn analysis logic into a reusable Python explorer.</h2><p>The Python layer packaged repeated tasks into reusable functions for loading, caching, searching, summarizing, and comparing communities.</p><ul><li>CSV loading with a reusable JSON cache</li><li>Case-insensitive keyword and author lookup</li><li>Community and text-length summaries</li><li>An early rule-based sentiment prototype</li><li>Shared-keyword and shared-user network construction</li></ul></div>
+      <div class="python-demo case-reveal">
+        <div class="demo-head"><div><b>Python Explorer Prototype</b><span>Web recreation of the original CLI interaction</span></div><span>Interface demo</span></div>
+        <div class="demo-tabs" role="tablist" aria-label="Python explorer views"><button role="tab" aria-selected="true" aria-controls="demo-search">Search</button><button role="tab" aria-selected="false" aria-controls="demo-summary">Community Summary</button><button role="tab" aria-selected="false" aria-controls="demo-network">Network</button></div>
+        <section id="demo-search" class="demo-panel" role="tabpanel"><label for="demo-keyword">Search posts for a keyword</label><div class="search-shell"><input id="demo-keyword" value="sleep" readonly><button type="button" disabled>Search</button></div><p><strong>Representative interface only.</strong> The full post dataset is not loaded into this browser demo, so no search count or post text is fabricated.</p><div class="function-call"><span>Python function</span><code>search_by_keyword(keyword, field="title")</code></div></section>
+        <section id="demo-summary" class="demo-panel" role="tabpanel" hidden><label for="community-select">Community</label><select id="community-select"></select><div id="summary-metrics" class="summary-metrics" aria-live="polite"></div><p>Values load from the final five-community summary used by the D3 visualization.</p></section>
+        <section id="demo-network" class="demo-panel" role="tabpanel" hidden><div class="concept-network" aria-label="Conceptual network workflow, not quantitative output"><span>Anxiety</span><span>Depression</span><span>Lonely</span><span>MentalHealth</span><span>SuicideWatch</span><i></i></div><p><strong>Conceptual demo — not quantitative output.</strong> The Python source defines shared-user and shared-keyword network construction, but no verified edge-weight export was available for this page.</p></section>
+      </div>
+    </div>
+  </section>
 
-      <line x1="180" y1="70" x2="232" y2="70" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)"></line>
-      <line x1="405" y1="70" x2="457" y2="70" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrow)"></line>
-      <defs>
-        <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-          <path d="M0,0 L6,3 L0,6 Z" fill="var(--accent)"></path>
-        </marker>
-      </defs>
-    </svg>
-  </div>
+  <section id="analyze" class="reddit-section case-observed">
+    <div class="wrap">
+      <div class="reddit-section-head case-reveal"><p class="case-kicker">05 / Analyze</p><h2>Move from behavior to language.</h2><p>The method evolved from a lightweight Python word-list prototype to post-level sentiment scoring in R, monthly aggregation, and cleaned community-level TF-IDF features.</p></div>
+      <div class="method-evolution case-reveal" aria-label="Text analysis method evolution"><span>Rule-based Python prototype</span><i>→</i><span>Post-level scoring in R</span><i>→</i><span>Monthly aggregation</span><i>→</i><span>Cleaned TF-IDF</span></div>
+      <div class="analysis-grid case-reveal">
+        <article><p class="case-kicker">Sentiment coverage</p><h3>Language polarity, not clinical severity.</h3><div class="metric-strip"><span><strong>578,454</strong>Total posts</span><span><strong>578,415</strong>Categorized</span><span><strong>39</strong>Missing / uncategorized</span></div><p>Sentiment summarizes the polarity of post language. It is not a clinical measure of mental-health severity or distress.</p></article>
+        <article><p class="case-kicker">Language features</p><h3>Distinctive does not mean most frequent.</h3><p>The final TF-IDF workflow removed standard and platform stopwords, filtered text noise, enforced minimum total and document frequency, and retained 30 distinctive terms per community.</p></article>
+      </div>
+    </div>
+  </section>
 
-  <div class="abstract-block">
-    <div class="abstract-label">Phase 1 — Relational Database (SQL / Database Design)</div>
-    <p class="measure">
-      Started from the same Kaggle Reddit Mental Health Dataset used across
-      all three projects, manually cleaned and labeled — post text, title,
-      score, subreddit, and psychological labels and categories I coded by
-      hand — for the subset covering r/anxiety, r/depression, and
-      r/mentalhealth. That flat file had subreddit names, labels, and
-      categories repeated across hundreds of rows with no consistent user
-      identifiers, so I normalized it into a star-schema MySQL database: a
-      central <code>posts</code> fact table with foreign keys out to
-      <code>subreddits</code>, <code>labels</code>, and <code>categories</code>
-      lookup tables, plus a synthetic <code>users</code> table since the
-      source data didn't include user identifiers at all.
-    </p>
-    <p class="measure" style="margin-top:12px;">
-      Rather than just present the schema, I framed the deliverable as a
-      client briefing — answering specific business questions in SQL for a
-      hypothetical stakeholder ("Borromean"):
-    </p>
-    <ul class="measure">
-      <li><strong>Which label appears most often?</strong> Posts labeled <code>symptom</code> dominate the dataset at 768 posts — people mostly describe what they're experiencing rather than coping strategies (528) or emotional triggers (284).</li>
-      <li><strong>Which subreddit has the highest engagement?</strong> r/anxiety has the highest average post score (3.12) among the three communities compared, ahead of r/depression and r/mentalhealth.</li>
-      <li><strong>Which labels correlate with higher scores?</strong> Posts tagged <code>daily_function</code> and <code>coping</code> earn the highest average engagement; posts tagged <code>rumination</code> get the least.</li>
-    </ul>
-  </div>
+  <section id="communicate" class="reddit-section communicate-section case-observed">
+    <div class="wrap reddit-split">
+      <div class="reddit-copy case-reveal"><p class="case-kicker">06 / Communicate</p><h2>Turn analysis into an interactive data story.</h2><p>The final D3 visualization separates four signals that the original coursework presentation had conflated.</p><div class="signal-list"><span>Activity<small>Monthly post count</small></span><span>Engagement<small>Original Reddit score</small></span><span>Emotional Tone<small>Text-derived sentiment</small></span><span>Language<small>Cleaned TF-IDF</small></span></div><a class="btn primary" href="https://luoyifan-ops.github.io/si649-final-viz/">Explore the interactive data story <span>↗</span></a></div>
+      <a class="viz-preview case-reveal" href="https://luoyifan-ops.github.io/si649-final-viz/" aria-label="Open the interactive Reddit mental health visualization"><div class="browser-bar"><i></i><i></i><i></i><span>si649-final-viz</span></div><div class="mini-viz"><p>How Do Mental Health Communities Behave on Reddit?</p><div class="mini-heat" aria-hidden="true"></div><div class="mini-lines" aria-hidden="true"><i></i><i></i><i></i></div></div><strong>Open interactive story →</strong></a>
+    </div>
+  </section>
 
-  <div class="abstract-block">
-    <div class="abstract-label">Phase 2 — Interactive Visualization (SI 649)</div>
-    <p class="measure">
-      Built an interactive Tableau-based site analyzing a full year (2021) of
-      posts across five subreddits — r/Anxiety, r/depression, r/lonely,
-      r/mentalhealth, r/SuicideWatch — sourced from the public Kaggle
-      <em>Reddit Mental Health Dataset</em>. The visualization walks the
-      viewer from "how much are people posting" to "how emotionally heavy is
-      what they're posting": a monthly activity heatmap by community, a
-      combined posting-volume-and-average-sentiment view, and a line chart of
-      monthly sentiment trends per subreddit.
-    </p>
-    <ul class="measure">
-      <li>Depression and SuicideWatch consistently show heavier average sentiment month over month, while Lonely and MentalHealth swing more sharply from one month to the next.</li>
-      <li>Higher posting volume doesn't track with more negative sentiment — some of the highest-volume communities (Depression, Anxiety) stay relatively stable in tone, while lower-volume Lonely shows sharper emotional spikes in specific months.</li>
-    </ul>
-    <p class="measure" style="margin-top:12px;">
-      <a href="https://luoyifan-ops.github.io/si649-final-viz/" target="_blank" rel="noopener">View the live interactive visualization →</a>
-    </p>
-  </div>
+  <section id="methods" class="reddit-section reddit-alt case-observed">
+    <div class="wrap reddit-split methods-layout">
+      <div class="reddit-copy case-reveal"><p class="case-kicker">Methods and limitations</p><h2>What each measure can—and cannot—say.</h2></div>
+      <div class="method-accordions case-reveal">
+        <details open><summary>Data</summary><p>The final visualization aggregates 578,454 Reddit posts from five communities across a 2021 analytical slice. The SQL and Python coursework prototypes used related but separately scoped source pulls.</p></details>
+        <details><summary>Activity</summary><p>Monthly post count measures how much people posted. It does not measure engagement, sentiment, distress, or population prevalence.</p></details>
+        <details><summary>Engagement</summary><p>Engagement uses the original Reddit post score. Monthly averages may be influenced by a small number of highly scored posts; the median describes the middle post.</p></details>
+        <details><summary>Sentiment</summary><p>Text-derived sentiment is an approximate measure of language polarity. It is not a clinical assessment of users, communities, or mental-health severity.</p></details>
+        <details><summary>TF-IDF</summary><p>TF-IDF identifies terms that are relatively characteristic of one community compared with the others. Distinctive does not necessarily mean frequent.</p></details>
+        <details><summary>Missingness</summary><p>Depression × May 2021 is unavailable source coverage. The visualization displays it as missing rather than zero.</p></details>
+        <details><summary>Interpretation</summary><p>These observational social-media patterns do not establish causality. Reddit communities are not representative samples of population mental health.</p></details>
+      </div>
+    </div>
+  </section>
 
-  <div class="abstract-block">
-    <div class="abstract-label">Phase 3 — Command-Line Exploration Tool (SI 507)</div>
-    <p class="measure">
-      Built a menu-driven Python application — the "Mental Health Reddit
-      Explorer" — on top of a separate, larger pull from the same Kaggle
-      dataset, split into a data layer (<code>final_dataset.py</code>) and an
-      interactive CLI (<code>final_main.py</code>). A JSON caching layer
-      means the source CSV is parsed once and reused across runs instead of
-      being re-read every session.
-    </p>
-    <ul class="measure">
-      <li>Keyword search across post titles and author-based post lookup, both case-insensitive.</li>
-      <li>A naive, lexicon-based sentiment scorer — deliberately a from-scratch word-list approach rather than an off-the-shelf ML sentiment model, in keeping with the course's data-structures focus — used to compare average tone by subreddit.</li>
-      <li>A subreddit network feature: each subreddit becomes a node, and an edge connects two subreddits when the Jaccard similarity of their posts' keyword sets clears a threshold, with network density and the highest-degree-centrality subreddit reported as summary statistics.</li>
-    </ul>
-  </div>
-
-  <div class="abstract-block">
-    <div class="abstract-label">Implications</div>
-    <p class="measure">
-      The three pieces work as a pipeline rather than three unrelated
-      assignments: the database and the CLI's caching layer solve the "don't
-      redo the expensive part every time" problem, the Tableau visualization
-      answers the big-picture question, and the CLI tool lets someone go ask
-      their own narrower question — keyword by keyword, author by author,
-      community by community. Together they cover the full range from
-      structured storage, to guided storytelling, to open-ended exploration
-      of the same underlying subject.
-    </p>
-  </div>
-
-</div>
-
-<nav class="case-nav">
-  <div class="wrap">
-    <a href="case-rsv.html">← RSV Hospital Adoption Research</a>
-    <a href="index.html#projects">Back to all projects →</a>
-  </div>
-</nav>
+  <footer class="reddit-closing">
+    <div class="wrap case-reveal"><p class="case-kicker">Reddit Mental Health Analytics</p><h2>One dataset, multiple analytical layers.</h2><p>The project evolved from data preparation and querying into reusable analysis and interactive communication.</p><div class="closing-links"><a class="btn primary" href="https://luoyifan-ops.github.io/si649-final-viz/">Explore Interactive Visualization <span>↗</span></a><a class="text-link" href="index.html#projects">Back to Portfolio <span>→</span></a></div><small>Originally developed across coursework in database design, Python programming, and information visualization at the University of Michigan.</small></div>
+  </footer>
+</main>
 
 <script src="script.js" defer></script>
+<script src="case-reddit.js" defer></script>
 </body>
 </html>
