@@ -43,13 +43,13 @@
   <section id="workflow" class="reddit-section workflow-section case-observed">
     <div class="wrap wide-wrap">
       <div class="reddit-section-head case-reveal"><p class="case-kicker">End-to-end workflow</p><h2>One dataset, six analytical layers.</h2><p>Each tool entered when the work required a different kind of structure, reuse, or communication.</p></div>
-      <ol class="workflow case-reveal" aria-label="Project workflow">
-        <li><b>01</b><strong>Prepare</strong><span>Clean and standardize raw files</span></li>
-        <li><b>02</b><strong>Structure</strong><span>Design relational data</span></li>
-        <li><b>03</b><strong>Query</strong><span>Ask repeatable SQL questions</span></li>
-        <li><b>04</b><strong>Explore</strong><span>Package reusable Python tasks</span></li>
-        <li><b>05</b><strong>Analyze</strong><span>Generate sentiment and TF-IDF</span></li>
-        <li><b>06</b><strong>Communicate</strong><span>Build an interactive D3 story</span></li>
+      <ol class="workflow case-reveal" aria-label="Connected project data flow">
+        <li><b>01</b><strong>Prepare</strong><em>Clean + validate</em><span>monthly CSVs <i>→</i> analysis-ready table</span><small>R</small></li>
+        <li><b>02</b><strong>Structure</strong><em>Relational model</em><span>clean table <i>→</i> normalized schema</span><small>MySQL</small></li>
+        <li><b>03</b><strong>Query</strong><em>SQL patterns</em><span>structured database <i>→</i> scoped findings</span><small>SQL</small></li>
+        <li><b>04</b><strong>Explore</strong><em>Reusable application</em><span>analysis logic <i>→</i> Python explorer</span><small>Python</small></li>
+        <li><b>05</b><strong>Analyze</strong><em>Text features</em><span>post text <i>→</i> sentiment + TF-IDF</span><small>R · Python</small></li>
+        <li><b>06</b><strong>Communicate</strong><em>Interactive story</em><span>aggregated findings <i>→</i> D3 narrative</span><small>D3.js</small></li>
       </ol>
     </div>
   </section>
@@ -83,20 +83,20 @@
 
   <section id="query" class="reddit-section case-observed">
     <div class="wrap">
-      <div class="reddit-section-head case-reveal"><p class="case-kicker">03 / Query</p><h2>Use SQL to turn structure into questions.</h2><p>The database layer made questions about labels, communities, and Reddit score repeatable. The examples below show verified query logic; they do not generalize the smaller SQL subset to the full visualization dataset.</p></div>
+      <div class="reddit-section-head case-reveal"><p class="case-kicker">03 / Query</p><h2>Lead with the finding; keep SQL as evidence.</h2><p>The database layer made questions about labels, communities, and Reddit score repeatable. Every result below is scoped to the exported relational prototype—not the 578K-post visualization dataset.</p></div>
       <div class="query-grid case-reveal">
-        <article class="query-card"><p>Question</p><h3>Which labels appear most often?</h3><div class="query-insight">Count posts by label within the labeled SQL prototype subset.</div><button class="disclosure" aria-expanded="false">View SQL <span>+</span></button><pre hidden><code>SELECT l.label_name, COUNT(*) AS post_count
+        <article class="query-card"><div class="query-number">01</div><div><p>Question</p><h3>Which themes appeared most often?</h3></div><div class="query-finding"><p>Insight</p><strong>Symptom-related posts were the most common labeled theme.</strong><b>768 posts</b><small>Exported SQL prototype · labeled rows</small></div><button class="disclosure" aria-expanded="false">View SQL <span>+</span></button><pre hidden><code>SELECT l.label_name, COUNT(*) AS post_count
 FROM posts p
 JOIN labels l ON p.label_id = l.label_id
 GROUP BY l.label_name
 ORDER BY post_count DESC;</code></pre></article>
-        <article class="query-card"><p>Question</p><h3>Which communities receive higher average scores?</h3><div class="query-insight">Compare the original Reddit engagement metric across communities in the subset.</div><button class="disclosure" aria-expanded="false">View SQL <span>+</span></button><pre hidden><code>SELECT s.subreddit_name,
+        <article class="query-card"><div class="query-number">02</div><div><p>Question</p><h3>Did communities receive similar engagement?</h3></div><div class="query-finding"><p>Insight</p><strong>Average Reddit score differed slightly across the four communities in the export.</strong><div class="sql-mini-bars" aria-label="Average Reddit score by community"><span style="--bar:100%"><i>Depression</i><b>3.12</b></span><span style="--bar:100%"><i>Anxiety</i><b>3.12</b></span><span style="--bar:100%"><i>MentalHealth</i><b>3.12</b></span><span style="--bar:98%"><i>Lonely</i><b>3.05</b></span></div><small>Exported SQL prototype · Reddit score</small></div><button class="disclosure" aria-expanded="false">View SQL <span>+</span></button><pre hidden><code>SELECT s.subreddit_name,
        AVG(p.score) AS avg_reddit_score
 FROM posts p
 JOIN subreddits s ON p.subreddit_id = s.subreddit_id
 GROUP BY s.subreddit_name
 ORDER BY avg_reddit_score DESC;</code></pre></article>
-        <article class="query-card"><p>Question</p><h3>Which themes receive more engagement?</h3><div class="query-insight">Separate what appeared frequently from what received higher Reddit scores.</div><button class="disclosure" aria-expanded="false">View SQL <span>+</span></button><pre hidden><code>SELECT l.label_name,
+        <article class="query-card"><div class="query-number">03</div><div><p>Question</p><h3>Was the most common content also the most engaged-with?</h3></div><div class="query-finding"><p>Insight</p><strong>Frequency and engagement did not always move together.</strong><p class="query-detail">Daily-function and coping labels had higher average scores than rumination, although they appeared less often than symptoms.</p><small>Exported SQL prototype · descriptive comparison</small></div><button class="disclosure" aria-expanded="false">View SQL <span>+</span></button><pre hidden><code>SELECT l.label_name,
        COUNT(*) AS posts,
        AVG(p.score) AS avg_reddit_score
 FROM posts p
@@ -104,19 +104,20 @@ JOIN labels l ON p.label_id = l.label_id
 GROUP BY l.label_name
 ORDER BY avg_reddit_score DESC;</code></pre></article>
       </div>
-      <p class="scope-note case-reveal">SQL prototype subset · three communities · query logic verified from the exported MySQL schema</p>
+      <p class="query-bridge case-reveal">SQL answered structured questions efficiently. The next step was making repeated exploration reusable.</p>
     </div>
   </section>
 
   <section id="explore" class="reddit-section reddit-alt case-observed">
     <div class="wrap reddit-split">
-      <div class="reddit-copy case-reveal"><p class="case-kicker">04 / Explore</p><h2>Turn analysis logic into a reusable Python explorer.</h2><p>The Python layer packaged repeated tasks into reusable functions for loading, caching, searching, summarizing, and comparing communities.</p><ul><li>CSV loading with a reusable JSON cache</li><li>Case-insensitive keyword and author lookup</li><li>Community and text-length summaries</li><li>An early rule-based sentiment prototype</li><li>Shared-keyword and shared-user network construction</li></ul></div>
+      <div class="reddit-copy case-reveal"><p class="case-kicker">04 / Explore</p><h2>Turn analysis logic into a reusable Python explorer.</h2><p>The Python layer packaged repeated tasks into reusable functions for loading, caching, searching, summarizing, and comparing communities.</p><p>This browser prototype uses small, precomputed outputs from the project data. It does not run the original Python CLI or load the full post-level dataset.</p></div>
       <div class="python-demo case-reveal">
-        <div class="demo-head"><div><b>Python Explorer Prototype</b><span>Web recreation of the original CLI interaction</span></div><span>Interface demo</span></div>
+        <div class="demo-head"><div><b>Python Explorer Prototype</b><span>Real project-derived feedback, precomputed for the browser</span></div><span>Static demo</span></div>
         <div class="demo-tabs" role="tablist" aria-label="Python explorer views"><button role="tab" aria-selected="true" aria-controls="demo-search">Search</button><button role="tab" aria-selected="false" aria-controls="demo-summary">Community Summary</button><button role="tab" aria-selected="false" aria-controls="demo-network">Network</button></div>
-        <section id="demo-search" class="demo-panel" role="tabpanel"><label for="demo-keyword">Search posts for a keyword</label><div class="search-shell"><input id="demo-keyword" value="sleep" readonly><button type="button" disabled>Search</button></div><p><strong>Representative interface only.</strong> The full post dataset is not loaded into this browser demo, so no search count or post text is fabricated.</p><div class="function-call"><span>Python function</span><code>search_by_keyword(keyword, field="title")</code></div></section>
+        <section id="demo-search" class="demo-panel" role="tabpanel"><p class="demo-label">Try a precomputed keyword</p><div id="keyword-chips" class="keyword-chips" aria-label="Available search terms"></div><div id="search-result" class="search-result" aria-live="polite"><p>Loading verified search results…</p></div><p class="demo-method">Case-insensitive whole-word matching across title + selftext. No usernames or post text are exposed.</p></section>
         <section id="demo-summary" class="demo-panel" role="tabpanel" hidden><label for="community-select">Community</label><select id="community-select"></select><div id="summary-metrics" class="summary-metrics" aria-live="polite"></div><p>Values load from the final five-community summary used by the D3 visualization.</p></section>
-        <section id="demo-network" class="demo-panel" role="tabpanel" hidden><div class="concept-network" aria-label="Conceptual network workflow, not quantitative output"><span>Anxiety</span><span>Depression</span><span>Lonely</span><span>MentalHealth</span><span>SuicideWatch</span><i></i></div><p><strong>Conceptual demo — not quantitative output.</strong> The Python source defines shared-user and shared-keyword network construction, but no verified edge-weight export was available for this page.</p></section>
+        <section id="demo-network" class="demo-panel" role="tabpanel" hidden><div class="network-controls" role="group" aria-label="Network metric"><button class="active" data-network="shared_users">Shared users</button><button data-network="shared_keywords">Shared keywords</button></div><div id="network-metric" class="network-metric" aria-live="polite">Loading network…</div><div id="network-viz" class="network-viz" aria-label="Community overlap network"></div><p id="network-note" class="demo-method"></p></section>
+        <footer class="demo-foot">Built from precomputed outputs generated by the original analysis workflow.</footer>
       </div>
     </div>
   </section>
@@ -134,8 +135,8 @@ ORDER BY avg_reddit_score DESC;</code></pre></article>
 
   <section id="communicate" class="reddit-section communicate-section case-observed">
     <div class="wrap reddit-split">
-      <div class="reddit-copy case-reveal"><p class="case-kicker">06 / Communicate</p><h2>Turn analysis into an interactive data story.</h2><p>The final D3 visualization separates four signals that the original coursework presentation had conflated.</p><div class="signal-list"><span>Activity<small>Monthly post count</small></span><span>Engagement<small>Original Reddit score</small></span><span>Emotional Tone<small>Text-derived sentiment</small></span><span>Language<small>Cleaned TF-IDF</small></span></div><a class="btn primary" href="https://luoyifan-ops.github.io/si649-final-viz/">Explore the interactive data story <span>↗</span></a></div>
-      <a class="viz-preview case-reveal" href="https://luoyifan-ops.github.io/si649-final-viz/" aria-label="Open the interactive Reddit mental health visualization"><div class="browser-bar"><i></i><i></i><i></i><span>si649-final-viz</span></div><div class="mini-viz"><p>How Do Mental Health Communities Behave on Reddit?</p><div class="mini-heat" aria-hidden="true"></div><div class="mini-lines" aria-hidden="true"><i></i><i></i><i></i></div></div><strong>Open interactive story →</strong></a>
+      <div class="reddit-copy case-reveal"><p class="case-kicker">06 / Communicate</p><h2>Turn analysis into an interactive data story.</h2><p>The final D3 visualization separates four signals that the original coursework presentation had conflated.</p><div class="signal-list"><span>Activity<small>How much were people posting?</small></span><span>Engagement<small>How strongly were posts received?</small></span><span>Emotional Tone<small>How negative or positive was the language?</small></span><span>Language<small>Which terms distinguished each community?</small></span></div><p>This case study documents the full workflow; the interactive visualization focuses on the final communication layer.</p></div>
+      <div class="viz-preview case-reveal"><div class="browser-bar"><i></i><i></i><i></i><span>si649-final-viz</span></div><div class="mini-viz"><p>How Do Mental Health Communities Behave on Reddit?</p><div class="mini-heat" aria-hidden="true"></div><div class="mini-lines" aria-hidden="true"><i></i><i></i><i></i></div></div><a href="https://luoyifan-ops.github.io/si649-final-viz/">Explore Interactive Visualization →</a></div>
     </div>
   </section>
 

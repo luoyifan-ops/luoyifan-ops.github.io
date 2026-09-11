@@ -1,0 +1,7 @@
+{
+  "sleep":{"matches":43413,"top_community":"Depression","avg_reddit_score":1.469,"median_reddit_score":1.0,"community_distribution":{"Anxiety":21.36,"Depression":30.47,"Lonely":5.24,"MentalHealth":19.68,"SuicideWatch":23.25}},
+  "medication":{"matches":18522,"top_community":"Anxiety","avg_reddit_score":1.270,"median_reddit_score":1.0,"community_distribution":{"Anxiety":30.25,"Depression":28.34,"Lonely":1.09,"MentalHealth":24.60,"SuicideWatch":15.72}},
+  "panic":{"matches":25799,"top_community":"Anxiety","avg_reddit_score":1.343,"median_reddit_score":1.0,"community_distribution":{"Anxiety":58.30,"Depression":11.28,"Lonely":1.12,"MentalHealth":19.82,"SuicideWatch":9.48}},
+  "therapy":{"matches":31991,"top_community":"MentalHealth","avg_reddit_score":1.527,"median_reddit_score":1.0,"community_distribution":{"Anxiety":16.25,"Depression":29.73,"Lonely":2.32,"MentalHealth":29.77,"SuicideWatch":21.93}},
+  "friend":{"matches":50126,"top_community":"Depression","avg_reddit_score":1.433,"median_reddit_score":1.0,"community_distribution":{"Anxiety":9.91,"Depression":26.76,"Lonely":18.14,"MentalHealth":21.17,"SuicideWatch":24.02}}
+}
