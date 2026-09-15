@@ -3,10 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Case Study — ADHD Medication Use &amp; Tobacco Behaviors | Yifan Luo</title>
+<title>ADHD-related medication use &amp; smoking | Yifan Luo</title>
 <link rel="stylesheet" href="style.css">
+<style>
+  .adhd-page{--adhd-blue:#31566d;--adhd-orange:#c87318;--adhd-blue-soft:#dfe9ee}
+  .case-hero{position:relative;overflow:hidden;padding-bottom:68px}
+  .case-hero:after{content:"2.08 → 1.46";position:absolute;right:2vw;bottom:-.1em;font:600 clamp(4rem,11vw,8rem)/1 var(--serif);color:rgba(39,102,83,.045);pointer-events:none}
+  .hero-finding{font:500 clamp(1.25rem,2.7vw,2rem)/1.28 var(--serif);max-width:830px;margin-top:26px;color:var(--ink)}
+  .hero-finding em{font-style:normal;color:var(--green)}
+  .metric-strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:38px;border-block:1px solid var(--line)}
+  .metric-strip article{padding:19px 21px;border-left:1px solid var(--line)}.metric-strip article:first-child{border-left:0;padding-left:0}
+  .metric-strip strong{display:block;font:600 clamp(1.65rem,3vw,2.4rem)/1 var(--serif);color:var(--green)}
+  .metric-strip span{display:block;margin-top:7px;color:var(--soft);font-size:.74rem;line-height:1.4}
+  .exposure-note{margin:18px 0 24px;padding:18px 20px;background:var(--gold-soft);border-left:3px solid var(--gold);max-width:850px;color:#5c4725;font-size:.88rem}
+  .analysis-toggle{display:flex;gap:8px;margin:22px 0 12px}.analysis-toggle button{border:1px solid var(--line);border-radius:100px;background:transparent;color:var(--soft);padding:8px 13px;font:500 .76rem var(--sans);cursor:pointer}.analysis-toggle button[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  .analysis-panel[hidden]{display:none}
+  .prevalence-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.prevalence-card{padding:22px;background:var(--raised);border:1px solid var(--line)}.prevalence-card h3{font-size:1.25rem}.prev-row{display:grid;grid-template-columns:155px 1fr 52px;gap:10px;align-items:center;margin-top:17px}.prev-row span{font-size:.72rem;color:var(--soft)}.prev-track{height:11px;border-radius:99px;background:#e1e7e2;overflow:hidden}.prev-track i{display:block;width:var(--w);height:100%;background:var(--adhd-blue);border-radius:inherit}.prev-row.exposed .prev-track i{background:var(--adhd-orange)}.prev-row b{text-align:right;font-size:.8rem}
+  .age-section{padding:42px 0;border-top:1px solid var(--line)}.age-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(230px,.6fr);gap:38px;align-items:start}.age-row{display:grid;grid-template-columns:58px 1fr 125px;gap:12px;align-items:center;margin:17px 0}.age-row>span{font-size:.77rem;color:var(--soft)}.age-track{position:relative;height:2px;background:var(--line)}.age-ci{position:absolute;left:var(--lo);width:calc(var(--hi) - var(--lo));height:2px;background:var(--adhd-orange)}.age-ci:before,.age-ci:after{content:"";position:absolute;top:-4px;width:1px;height:10px;background:inherit}.age-ci:after{right:0}.age-dot{position:absolute;left:var(--or);top:50%;translate:-50% -50%;width:12px;height:12px;border-radius:50%;background:var(--adhd-orange)}
+  .interaction-card{padding:22px;background:var(--adhd-blue-soft);color:#354f5e}.interaction-card strong{display:block;font:600 2rem var(--serif);color:var(--green)}.interaction-card p{font-size:.8rem;margin-top:7px}
+  .trajectory-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.trajectory-card{padding:22px;background:var(--raised);border:1px solid var(--line)}.trajectory-card h3{font-size:1.2rem}.trajectory-card p{font-size:.82rem;color:var(--soft);margin-top:9px}.trajectory-stat{display:flex;gap:10px;margin-top:17px}.trajectory-stat span{flex:1;padding:13px;background:var(--paper);font-size:.68rem;color:var(--soft)}.trajectory-stat strong{display:block;font:600 1.5rem var(--serif);color:var(--green)}
+  .limit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.limit-grid article{padding:18px;background:var(--raised);border:1px solid var(--line)}.limit-grid h3{font-size:1rem}.limit-grid p{font-size:.77rem;margin-top:7px!important}
+  .fine-note{font-size:.74rem!important;color:var(--ink-faint)!important;margin-top:14px!important}
+  @media(max-width:780px){.metric-strip,.prevalence-grid,.trajectory-grid,.limit-grid,.age-layout{grid-template-columns:1fr 1fr}.age-layout{grid-template-columns:1fr}.metric-strip article:nth-child(3){border-left:0}.prev-row{grid-template-columns:130px 1fr 48px}}
+  @media(max-width:520px){.metric-strip,.prevalence-grid,.trajectory-grid,.limit-grid{grid-template-columns:1fr}.metric-strip article{border-left:0;border-top:1px solid var(--line);padding-left:0}.metric-strip article:first-child{border-top:0}.prev-row{grid-template-columns:1fr 45px}.prev-row>span{grid-column:1/-1}.age-row{grid-template-columns:52px 1fr}.age-row>span:last-child{grid-column:2}.case-hero:after{display:none}}
+</style>
 </head>
-<body>
+<body class="adhd-page">
 
 <nav class="site-nav">
   <div class="wrap">
@@ -18,8 +40,15 @@
 <header class="case-hero">
   <div class="wrap">
     <div class="case-kicker">HEOR / Real-World Evidence</div>
-    <h1>Association Between ADHD Medication Use and Tobacco Use Behaviors</h1>
-    <div class="sub">An independent cross-sectional analysis of NSDUH 2023</div>
+    <h1>When the estimate changes, the story changes.</h1>
+    <p class="hero-finding">Past-year amphetamine-product use was associated with current smoking—but the association <em>attenuated among people who had ever smoked.</em></p>
+    <div class="sub">A survey-weighted cross-sectional analysis of NSDUH 2023</div>
+    <div class="metric-strip" aria-label="Key study results">
+      <article><strong>56,609</strong><span>primary analytic sample</span></article>
+      <article><strong>2.08</strong><span>adjusted OR for current smoking</span></article>
+      <article><strong>1.46</strong><span>adjusted OR among ever-smokers</span></article>
+      <article><strong>p=.004</strong><span>joint age-interaction test</span></article>
+    </div>
     <div class="case-meta">
       <span><strong>Type</strong> Independent research, EPID 671 (Psychiatric Epidemiology)</span>
       <span><strong>Institution</strong> University of Michigan School of Public Health</span>
@@ -36,8 +65,8 @@
     <p class="measure">
       ADHD and substance use are known to co-occur, but most of the evidence
       is drawn from adolescent samples. I wanted to know whether the
-      association holds at a population level across the full range of ages
-      the disorder affects, and — more specifically — whether it reflects
+      association holds at a population level across the full range of ages,
+      and — more specifically — whether it reflects
       smoking <em>initiation</em> or <em>persistence</em>. That distinction
       matters: it points to a different place in the care pathway to
       intervene.
@@ -55,23 +84,24 @@
       million U.S. residents aged 12 and older.
     </p>
     <ul class="measure">
-      <li><strong>Exposure:</strong> past-year ADHD prescription medication use, used as a proxy for clinically managed ADHD status.</li>
+      <li><strong>Exposure:</strong> past-year amphetamine-product use (<code>RXAMPHANY</code>), evaluated as an ADHD-related medication proxy.</li>
       <li><strong>Primary outcome:</strong> current smoking (past 30 days). <strong>Secondary outcome:</strong> nicotine dependence.</li>
       <li><strong>Design:</strong> full complex-survey specification in R (the <code>survey</code> package) — analysis weights, variance strata, and primary sampling units, with Taylor series linearization for variance estimation.</li>
       <li><strong>Modeling:</strong> survey-weighted logistic regression adjusted for age, sex, race/ethnicity, and education.</li>
-      <li><strong>Confounding control:</strong> a directed acyclic graph treating ADHD status, mental health, and socioeconomic status as unmeasured constructs, used to guide covariate selection and reason about the expected direction of exposure misclassification bias.</li>
+      <li><strong>Confounding control:</strong> a directed acyclic graph used to select the demographic adjustment set and identify potential residual confounding.</li>
       <li>Analysis used a de-identified, public-use dataset exempt from further human subjects review.</li>
     </ul>
     <p class="measure" style="margin-top:14px;">
       The two groups being compared weren't demographically similar to begin
-      with: people reporting ADHD medication use were significantly younger,
+      with: people reporting past-year amphetamine-product use were younger,
       more likely to be non-Hispanic White, and more likely to have some
       college education than non-users (all p&lt;.001) — which is exactly
       why the adjustment set and the DAG-guided confounding control mattered
       for this analysis.
     </p>
+    <div class="exposure-note"><strong>What the source variable actually measures.</strong> The official NSDUH codebook defines <code>RXAMPHANY</code> as any past-year use of amphetamine products primarily prescribed for ADHD. It may include misuse, does not include methylphenidate, and is neither an ADHD diagnosis nor a treatment-only measure. The original variable is retained here so the paper results remain reproducible.</div>
 
-    <svg class="forest" viewBox="0 0 650 300" role="img" aria-label="Grouped bar chart comparing the weighted age-category distribution of respondents with and without past-year ADHD medication use, showing the medication group skewed toward younger age categories.">
+    <svg class="forest" viewBox="0 0 650 300" role="img" aria-label="Grouped bar chart comparing the weighted age-category distribution of respondents with and without past-year amphetamine-product use.">
       <line x1="55" y1="250.0" x2="625" y2="250.0" stroke="#E4E6DF" stroke-width="1"></line>
       <text x="45" y="254.0" font-size="10" text-anchor="end" fill="var(--ink-faint)">0%</text>
       <line x1="55" y1="173.3" x2="625" y2="173.3" stroke="#E4E6DF" stroke-width="1"></line>
@@ -81,50 +111,50 @@
       <line x1="55" y1="20.0" x2="625" y2="20.0" stroke="#E4E6DF" stroke-width="1"></line>
       <text x="45" y="24.0" font-size="10" text-anchor="end" fill="var(--ink-faint)">30%</text>
 
-      <rect x="60.7" y="227.8" width="18.7" height="22.2" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 1 — No ADHD medication: 2.9%"></rect>
-      <rect x="82.5" y="234.7" width="18.7" height="15.3" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 1 — ADHD medication: 2.0%"></rect>
+      <rect x="60.7" y="227.8" width="18.7" height="22.2" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 1 — No past-year use: 2.9%"></rect>
+      <rect x="82.5" y="234.7" width="18.7" height="15.3" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 1 — Past-year use: 2.0%"></rect>
       <text x="80.9" y="266" font-size="10" text-anchor="middle" fill="var(--ink-faint)">1</text>
-      <rect x="112.5" y="225.5" width="18.7" height="24.5" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 2 — No ADHD medication: 3.2%"></rect>
-      <rect x="134.3" y="225.5" width="18.7" height="24.5" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 2 — ADHD medication: 3.2%"></rect>
+      <rect x="112.5" y="225.5" width="18.7" height="24.5" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 2 — No past-year use: 3.2%"></rect>
+      <rect x="134.3" y="225.5" width="18.7" height="24.5" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 2 — Past-year use: 3.2%"></rect>
       <text x="132.7" y="266" font-size="10" text-anchor="middle" fill="var(--ink-faint)">2</text>
-      <rect x="164.3" y="226.2" width="18.7" height="23.8" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 3 — No ADHD medication: 3.1%"></rect>
-      <rect x="186.1" y="220.9" width="18.7" height="29.1" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 3 — ADHD medication: 3.8%"></rect>
+      <rect x="164.3" y="226.2" width="18.7" height="23.8" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 3 — No past-year use: 3.1%"></rect>
+      <rect x="186.1" y="220.9" width="18.7" height="29.1" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 3 — Past-year use: 3.8%"></rect>
       <text x="184.5" y="266" font-size="10" text-anchor="middle" fill="var(--ink-faint)">3</text>
-      <rect x="216.2" y="218.6" width="18.7" height="31.4" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 4 — No ADHD medication: 4.1%"></rect>
-      <rect x="237.9" y="197.1" width="18.7" height="52.9" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 4 — ADHD medication: 6.9%"></rect>
+      <rect x="216.2" y="218.6" width="18.7" height="31.4" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 4 — No past-year use: 4.1%"></rect>
+      <rect x="237.9" y="197.1" width="18.7" height="52.9" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 4 — Past-year use: 6.9%"></rect>
       <text x="236.4" y="266" font-size="10" text-anchor="middle" fill="var(--ink-faint)">4</text>
-      <rect x="268.0" y="215.5" width="18.7" height="34.5" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 5 — No ADHD medication: 4.5%"></rect>
-      <rect x="289.7" y="181.8" width="18.7" height="68.2" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 5 — ADHD medication: 8.9%"></rect>
+      <rect x="268.0" y="215.5" width="18.7" height="34.5" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 5 — No past-year use: 4.5%"></rect>
+      <rect x="289.7" y="181.8" width="18.7" height="68.2" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 5 — Past-year use: 8.9%"></rect>
       <text x="288.2" y="266" font-size="10" text-anchor="middle" fill="var(--ink-faint)">5</text>
-      <rect x="319.8" y="227.8" width="18.7" height="22.2" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 6 — No ADHD medication: 2.9%"></rect>
-      <rect x="341.6" y="204.8" width="18.7" height="45.2" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 6 — ADHD medication: 5.9%"></rect>
+      <rect x="319.8" y="227.8" width="18.7" height="22.2" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 6 — No past-year use: 2.9%"></rect>
+      <rect x="341.6" y="204.8" width="18.7" height="45.2" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 6 — Past-year use: 5.9%"></rect>
       <text x="340.0" y="266" font-size="10" text-anchor="middle" fill="var(--ink-faint)">6</text>
-      <rect x="371.6" y="204.8" width="18.7" height="45.2" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 7 — No ADHD medication: 5.9%"></rect>
-      <rect x="393.4" y="145.7" width="18.7" height="104.3" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 7 — ADHD medication: 13.6%"></rect>
+      <rect x="371.6" y="204.8" width="18.7" height="45.2" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 7 — No past-year use: 5.9%"></rect>
+      <rect x="393.4" y="145.7" width="18.7" height="104.3" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 7 — Past-year use: 13.6%"></rect>
       <text x="391.8" y="266" font-size="10" text-anchor="middle" fill="var(--ink-faint)">7</text>
-      <rect x="423.4" y="191.7" width="18.7" height="58.3" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 8 — No ADHD medication: 7.6%"></rect>
-      <rect x="445.2" y="143.4" width="18.7" height="106.6" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 8 — ADHD medication: 13.9%"></rect>
+      <rect x="423.4" y="191.7" width="18.7" height="58.3" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 8 — No past-year use: 7.6%"></rect>
+      <rect x="445.2" y="143.4" width="18.7" height="106.6" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 8 — Past-year use: 13.9%"></rect>
       <text x="443.6" y="266" font-size="10" text-anchor="middle" fill="var(--ink-faint)">8</text>
-      <rect x="475.2" y="78.3" width="18.7" height="171.7" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 9 — No ADHD medication: 22.4%"></rect>
-      <rect x="497.0" y="33.0" width="18.7" height="217.0" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 9 — ADHD medication: 28.3%"></rect>
+      <rect x="475.2" y="78.3" width="18.7" height="171.7" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 9 — No past-year use: 22.4%"></rect>
+      <rect x="497.0" y="33.0" width="18.7" height="217.0" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 9 — Past-year use: 28.3%"></rect>
       <text x="495.5" y="266" font-size="10" text-anchor="middle" fill="var(--ink-faint)">9</text>
-      <rect x="527.1" y="79.0" width="18.7" height="171.0" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 10 — No ADHD medication: 22.3%"></rect>
-      <rect x="548.8" y="177.9" width="18.7" height="72.1" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 10 — ADHD medication: 9.4%"></rect>
+      <rect x="527.1" y="79.0" width="18.7" height="171.0" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 10 — No past-year use: 22.3%"></rect>
+      <rect x="548.8" y="177.9" width="18.7" height="72.1" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 10 — Past-year use: 9.4%"></rect>
       <text x="547.3" y="266" font-size="10" text-anchor="middle" fill="var(--ink-faint)">10</text>
-      <rect x="578.9" y="88.2" width="18.7" height="161.8" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 11 — No ADHD medication: 21.1%"></rect>
-      <rect x="600.6" y="219.3" width="18.7" height="30.7" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 11 — ADHD medication: 4.0%"></rect>
+      <rect x="578.9" y="88.2" width="18.7" height="161.8" fill="var(--accent)" class="bar-hover" data-tooltip="AGE3 category 11 — No past-year use: 21.1%"></rect>
+      <rect x="600.6" y="219.3" width="18.7" height="30.7" fill="var(--gold)" class="bar-hover" data-tooltip="AGE3 category 11 — Past-year use: 4.0%"></rect>
       <text x="599.1" y="266" font-size="10" text-anchor="middle" fill="var(--ink-faint)">11</text>
 
       <text x="340" y="284" font-size="11" text-anchor="middle" fill="var(--ink-soft)">AGE3 category (youngest → oldest)</text>
       <rect x="55" y="6" width="10" height="10" fill="var(--accent)"></rect>
-      <text x="70" y="15" font-size="10" fill="var(--ink-soft)">No ADHD medication</text>
+      <text x="70" y="15" font-size="10" fill="var(--ink-soft)">No past-year use</text>
       <rect x="220" y="6" width="10" height="10" fill="var(--gold)"></rect>
-      <text x="235" y="15" font-size="10" fill="var(--ink-soft)">ADHD medication</text>
+      <text x="235" y="15" font-size="10" fill="var(--ink-soft)">Past-year use</text>
     </svg>
     <p class="measure" style="margin-top:8px; font-size:0.85rem; color:var(--ink-faint);">
-      Weighted % of each group within each age category (Table 1). Categories
-      9–11 are the oldest age bands and hold 65% of the non-medication group
-      versus 41% of the medication group — the medication group is
+      Weighted % of each group within each age category (Table 1).
+      Categories 9–11 are the oldest age bands and hold 66% of the unexposed group
+      versus 42% of the exposed group — the exposed group is
       concentrated in the younger categories instead.
     </p>
   </div>
@@ -133,37 +163,19 @@
     <div class="abstract-label">Findings</div>
     <p class="measure">Four model specifications were run against a pre-specified analysis plan: a main model, a secondary outcome, and two sensitivity analyses.</p>
 
-    <div style="display:flex; gap:36px; flex-wrap:wrap; align-items:flex-end; margin-top:18px;">
-      <svg viewBox="0 0 260 230" style="width:260px; flex-shrink:0;" role="img" aria-label="Bar chart showing current smoking prevalence of about 22% among respondents using ADHD medication versus about 13% among those not using it.">
-        <line x1="45" y1="190" x2="230" y2="190" stroke="#E4E6DF" stroke-width="1"></line>
-        <text x="35" y="194" font-size="9" text-anchor="end" fill="var(--ink-faint)">0%</text>
-        <line x1="45" y1="122" x2="230" y2="122" stroke="#E4E6DF" stroke-width="1"></line>
-        <text x="35" y="126" font-size="9" text-anchor="end" fill="var(--ink-faint)">10%</text>
-        <line x1="45" y1="54" x2="230" y2="54" stroke="#E4E6DF" stroke-width="1"></line>
-        <text x="35" y="58" font-size="9" text-anchor="end" fill="var(--ink-faint)">20%</text>
-
-        <rect x="85" y="39.4" width="55" height="150.6" fill="var(--gold)" class="bar-hover" data-tooltip="ADHD medication: current smoking ≈ 22% (approx., from poster Figure 2)"></rect>
-        <line x1="112.5" y1="20" x2="112.5" y2="60.8" stroke="var(--ink-soft)" stroke-width="1.5"></line>
-        <line x1="105" y1="20" x2="120" y2="20" stroke="var(--ink-soft)" stroke-width="1.5"></line>
-        <line x1="105" y1="60.8" x2="120" y2="60.8" stroke="var(--ink-soft)" stroke-width="1.5"></line>
-        <text x="112.5" y="32" font-size="10" text-anchor="middle" fill="#fff" font-weight="600">~22%</text>
-        <text x="112.5" y="206" font-size="10" text-anchor="middle" fill="var(--ink-soft)">ADHD</text>
-        <text x="112.5" y="218" font-size="10" text-anchor="middle" fill="var(--ink-soft)">medication</text>
-
-        <rect x="165" y="101.6" width="55" height="88.4" fill="var(--accent)" class="bar-hover" data-tooltip="No ADHD medication: current smoking ≈ 13% (approx., from poster Figure 2)"></rect>
-        <line x1="192.5" y1="94.8" x2="192.5" y2="108.4" stroke="var(--ink-soft)" stroke-width="1.5"></line>
-        <line x1="185" y1="94.8" x2="200" y2="94.8" stroke="var(--ink-soft)" stroke-width="1.5"></line>
-        <line x1="185" y1="108.4" x2="200" y2="108.4" stroke="var(--ink-soft)" stroke-width="1.5"></line>
-        <text x="192.5" y="118" font-size="10" text-anchor="middle" fill="#fff" font-weight="600">~13%</text>
-        <text x="192.5" y="206" font-size="10" text-anchor="middle" fill="var(--ink-soft)">No ADHD</text>
-        <text x="192.5" y="218" font-size="10" text-anchor="middle" fill="var(--ink-soft)">medication</text>
-      </svg>
-      <p class="measure" style="max-width:320px; font-size:0.9rem;">
-        Before adjustment, current smoking is roughly <strong>1.7× more common</strong>
-        among people using ADHD medication than among those who aren't
-        — the unadjusted picture behind the crude and adjusted odds ratios below.
-      </p>
+    <div class="analysis-toggle" role="tablist" aria-label="Results view">
+      <button id="prevalence-tab" role="tab" aria-selected="true" aria-controls="prevalence-panel">Weighted prevalence</button>
+      <button id="models-tab" role="tab" aria-selected="false" aria-controls="models-panel">Model estimates</button>
     </div>
+    <div class="analysis-panel" id="prevalence-panel" role="tabpanel" aria-labelledby="prevalence-tab">
+      <div class="prevalence-grid">
+        <article class="prevalence-card"><h3>Current smoking</h3><div class="prev-row"><span>No past-year use</span><div class="prev-track"><i style="--w:52.1%"></i></div><b>13.0%</b></div><div class="prev-row exposed"><span>Past-year use</span><div class="prev-track"><i style="--w:92.1%"></i></div><b>23.0%</b></div><p class="fine-note">95% CI: 12.4–13.6% vs 20.8–25.3%</p></article>
+        <article class="prevalence-card"><h3>Nicotine dependence</h3><div class="prev-row"><span>No past-year use</span><div class="prev-track"><i style="--w:53.4%"></i></div><b>8.0%</b></div><div class="prev-row exposed"><span>Past-year use</span><div class="prev-track"><i style="--w:84.6%"></i></div><b>12.7%</b></div><p class="fine-note">95% CI: 7.5–8.5% vs 10.7–14.7%</p></article>
+      </div>
+      <p class="fine-note">Survey-weighted descriptive prevalence; demographic adjustment occurs in the regression models.</p>
+    </div>
+
+    <div class="analysis-panel" id="models-panel" role="tabpanel" aria-labelledby="models-tab" hidden>
 
     <table class="results">
       <thead>
@@ -224,37 +236,60 @@
       <text class="axis-label" x="590" y="228" text-anchor="middle">4</text>
       <text class="axis-label" x="400" y="245" text-anchor="middle">Adjusted odds ratio (log scale)</text>
     </svg>
+    </div>
 
     <div class="insight">
       <strong>The key read isn't the 2.08 — it's the drop to 1.46.</strong>
       Restricting the sample to people who have ever smoked attenuates the
-      adjusted odds ratio from 2.08 to 1.46. That pattern suggests ADHD-related
-      traits act more on smoking <em>initiation</em> than on <em>persistence</em>
-      — consistent with prior longitudinal evidence that ADHD populations start
-      smoking earlier and progress faster. Comparing model specifications, not
-      just reporting a single effect size, is what surfaces that.
+      adjusted odds ratio from 2.08 to 1.46. That attenuation is consistent with
+      initiation contributing more strongly than persistence to the full-sample
+      association, but it does not isolate a causal initiation effect. Comparing
+      model specifications—not just reporting one effect size—is what surfaces that.
     </div>
   </div>
 
+  <section class="age-section">
+    <div class="abstract-label">Age as an effect modifier</div>
+    <h2>The association varied across age groups.</h2>
+    <p class="measure" style="margin-top:12px;color:var(--soft);">The original youth restriction suggested a developmental pattern. A new survey-adjusted interaction model tested that question directly.</p>
+    <div class="age-layout" style="margin-top:28px;">
+      <div aria-label="Age-specific adjusted odds ratios">
+        <div class="age-row"><span>12–17</span><div class="age-track"><i class="age-ci" style="--lo:26%;--hi:92%"></i><i class="age-dot" style="--or:60%"></i></div><span>3.09 (1.75–5.47)</span></div>
+        <div class="age-row"><span>18–25</span><div class="age-track"><i class="age-ci" style="--lo:45%;--hi:70%"></i><i class="age-dot" style="--or:60%"></i></div><span>3.12 (2.50–3.89)</span></div>
+        <div class="age-row"><span>26–34</span><div class="age-track"><i class="age-ci" style="--lo:15%;--hi:40%"></i><i class="age-dot" style="--or:26%"></i></div><span>1.74 (1.31–2.29)</span></div>
+        <div class="age-row"><span>35–49</span><div class="age-track"><i class="age-ci" style="--lo:21%;--hi:46%"></i><i class="age-dot" style="--or:32%"></i></div><span>1.98 (1.54–2.55)</span></div>
+        <div class="age-row"><span>50+</span><div class="age-track"><i class="age-ci" style="--lo:16%;--hi:60%"></i><i class="age-dot" style="--or:35%"></i></div><span>2.11 (1.34–3.34)</span></div>
+      </div>
+      <aside class="interaction-card"><span class="abstract-label">Joint Wald test</span><strong>p = .0042</strong><p>Evidence that the exposure association differs across age groups. The broad pattern—not a ranking of point estimates—is the defensible interpretation.</p></aside>
+    </div>
+  </section>
+
+  <section class="age-section">
+    <div class="abstract-label">Exploratory outcomes</div>
+    <h2>A small initiation shift; similar smoking intensity.</h2>
+    <p class="measure" style="margin-top:12px;color:var(--soft);">These analyses complete outcomes proposed in the original research plan, but remain secondary because timing and recall limit interpretation.</p>
+    <div class="trajectory-grid" style="margin-top:25px;">
+      <article class="trajectory-card"><h3>Age at first cigarette</h3><p>Both groups had a weighted median of 16 years, with a slightly lower first quartile in the exposed group.</p><div class="trajectory-stat"><span><strong>16</strong>No past-year use · IQR 14–18</span><span><strong>16</strong>Past-year use · IQR 13–18</span></div><p><b>Survey-weighted rank test: p=.010.</b> This is a modest distributional difference, not evidence that recent exposure caused earlier initiation.</p></article>
+      <article class="trajectory-card"><h3>Cigarettes per smoking day</h3><p>Both groups had the same weighted median; the group comparison was not statistically significant.</p><div class="trajectory-stat"><span><strong>10.5</strong>No past-year use</span><span><strong>10.5</strong>Past-year use</span></div><p><b>p=.224.</b> Kept as a supporting null result rather than promoted as a headline chart.</p></article>
+    </div>
+  </section>
+
   <div class="abstract-block">
     <div class="abstract-label">Limitations &amp; Implications</div>
-    <p class="measure">
-      The cross-sectional design can't establish temporal order or causation.
-      Using medication as a proxy for ADHD status likely introduces
-      non-differential misclassification, which typically biases estimates
-      toward the null — meaning the true association may be somewhat larger
-      than what's reported here. Residual confounding from unmeasured factors
-      (for example, prenatal exposures) remains possible. Practically, the
-      findings support integrating tobacco screening into routine ADHD
-      clinical management, with particular attention to the adolescent
-      window where initiation risk appears highest.
-    </p>
+    <div class="limit-grid">
+      <article><h3>Temporality</h3><p>Cross-sectional data cannot establish whether ADHD-related characteristics preceded smoking.</p></article>
+      <article><h3>Exposure proxy</h3><p>Amphetamine-product use is neither diagnosed ADHD nor a treatment-only measure.</p></article>
+      <article><h3>Residual confounding</h3><p>Familial, behavioral, mental-health and early-life factors may remain unmeasured.</p></article>
+      <article><h3>Recall</h3><p>Age at first cigarette is retrospective and does not align temporally with past-year exposure.</p></article>
+    </div>
+    <p class="measure" style="margin-top:16px;">The findings support careful tobacco screening in populations receiving ADHD-related care, particularly during adolescence and young adulthood. They do not estimate the effect of stimulant treatment on smoking.</p>
     <p class="measure" style="margin-top:14px;">
       Deliverables: a full manuscript (structured abstract, ~2,500-word main
       text, 28 references, publication-formatted tables and figures), a
       conference-style research poster, and an oral presentation — all
       independently authored.
     </p>
+    <p class="fine-note">Source: 2023 NSDUH public-use file. Results account for person-level weights, variance strata and primary sampling units and were reproduced from the cleaned analysis workflow.</p>
   </div>
 
 </div>
@@ -267,5 +302,19 @@
 </nav>
 
 <script src="script.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.analysis-toggle button'));
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (item) {
+        var selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+      });
+    });
+  });
+});
+</script>
 </body>
 </html>
