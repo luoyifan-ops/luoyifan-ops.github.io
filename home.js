@@ -185,6 +185,20 @@ const surfaces=[$('.intro'),$('#contact')].map((host,index)=>{
 const links=[...document.querySelectorAll('nav a[href^="#"]:not(.name)')];
 const chapters=links.map(a=>$(a.hash));
 let ambientFrame=0, ambientTime=0, previous=0, aim=0, offset=0;
+const intro=$('.intro'), rings=$('.orbits');
+let targetX=0,targetY=0,shiftX=0,shiftY=0;
+function steer(e){
+  if(paused||reduced.matches||!e.isPrimary) return;
+  targetX=clamp(e.clientX/innerWidth)*2-1;
+  targetY=clamp(e.clientY/innerHeight)*2-1;
+  requestAmbient();
+}
+function centerCover(){targetX=targetY=0}
+intro.addEventListener('pointermove',steer,{passive:true});
+intro.addEventListener('pointerdown',steer,{passive:true});
+intro.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')centerCover()});
+for(const event of ['pointercancel','pointerleave'])intro.addEventListener(event,centerCover);
+window.addEventListener('blur',centerCover);
 function requestAmbient(){
   if(!ambientFrame&&!document.hidden) ambientFrame=requestAnimationFrame(paint);
 }
@@ -198,7 +212,18 @@ function paint(now){
   let running=false;
   for(const {layer,pen,dark} of surfaces){
     const {width:w,height:h,top:y,bottom}=layer.getBoundingClientRect();
-    if(bottom<0||y>innerHeight||!w||!h) continue;
+    if(bottom<=0||y>=innerHeight||!w||!h) continue;
+    if(!dark){
+      const follow=1-Math.exp(-dt/145);
+      shiftX=still?0:mix(shiftX,targetX,follow);
+      shiftY=still?0:mix(shiftY,targetY,follow);
+      const strength=clamp(1-scrollY/(h*.62));
+      const dx=shiftX*strength,dy=shiftY*strength;
+      rings.style.setProperty('--pitch',(-dy*13).toFixed(2)+'deg');
+      rings.style.setProperty('--yaw',(dx*14).toFixed(2)+'deg');
+      rings.style.translate=(-dx*20).toFixed(2)+'px '+(-dy*14).toFixed(2)+'px';
+      beacon.style.translate=(dx*17).toFixed(2)+'px '+(dy*12).toFixed(2)+'px';
+    }
     running=true;
     const scale=Math.min(devicePixelRatio,1.5);
     if(layer.width!==Math.round(w*scale)||layer.height!==Math.round(h*scale)){
@@ -261,6 +286,7 @@ function placeBeacon(){
   const numbers=$('#numbers').getBoundingClientRect();
   // Once the second screen arrives, the canvas owns the dot for all later sections.
   inField=numbers.top<=.5;
+  if(inField){centerCover();beacon.style.translate='none'}
   beacon.hidden=inField||reduced.matches;
   if(beacon.hidden) return;
   const box=field.getBoundingClientRect();

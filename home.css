@@ -226,7 +226,7 @@ nav.away:not(:focus-within){transform:translateY(-105%)}
 .intro>.contours{z-index:0}
 .intro h1{position:relative;z-index:3;font-size:clamp(2rem,8.65vw,8.5rem);line-height:1.02;margin:0;letter-spacing:-.05em}
 .intro em{color:inherit;font-weight:400}
-.down{position:absolute;bottom:5%;left:50%;translate:-50%;padding:10px 22px;font-size:1.6rem;z-index:3}
+.down{position:absolute;bottom:3.5%;left:50%;translate:-50%;width:54px;height:clamp(48px,8svh,74px);font-size:0;z-index:4;color:#234b61;display:grid;place-items:center;border-radius:28px}
 .beacon{position:fixed;inset:0 auto auto 0;width:100px;height:100px;z-index:3;pointer-events:none;will-change:transform}
 .beacon::before{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#edc45e}
 .intro h1{z-index:4}
@@ -326,3 +326,21 @@ nav.away:not(:focus-within){transform:translateY(-105%)}
 @media(max-width:375px){
   .expertise li{padding-inline:5px;font-size:3.24vw}
 }
+
+/* A thin floating line reveals its tip on hover or keyboard focus. */
+.down::before,.down::after{content:"";grid-area:1/1;transition:opacity .32s,transform .4s}
+.down::before{width:1px;height:70%;background:linear-gradient(transparent,currentColor 68%);opacity:.52}
+.down::after{width:8px;height:8px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg) scale(.45);opacity:.24;position:relative;top:29%}
+.down:is(:hover,:focus-visible)::before{opacity:.95;transform:scaleY(1.1)}
+.down:is(:hover,:focus-visible)::after{opacity:.9;transform:translateY(2px) rotate(45deg)}
+.down:focus-visible,.cover-toggle:focus-visible{outline:2px solid #42647b;outline-offset:3px}
+.cover-toggle:focus:not(:focus-visible){outline:none}
+@media(prefers-reduced-motion:no-preference){
+  .down::before,.down::after{animation:float-cue 3.1s ease-in-out infinite}
+  @keyframes float-cue{0%,100%{translate:0 -3px}50%{translate:0 4px}}
+  .intro.paused .down::before,.intro.paused .down::after{animation-play-state:paused}
+  .intro .orbits{transform:rotate(var(--angle,-15deg)) perspective(1100px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg))}
+  .beacon::before{transition:background-color .22s}
+}
+@media(max-width:650px){.intro .orbits{--angle:-30deg}}
+@media(max-height:500px){.down{bottom:1%}}
